@@ -11,7 +11,6 @@
   const siteSearchInput = one("#site-search-input");
   const siteSearchResults = one("#site-search-results");
   const popularLinksList = one("#popular-links");
-  const popularVideosList = one("#popular-videos");
   const featuredSlider = one("[data-featured-slider]");
   const featuredBackdrops = one("#featured-backdrops");
   const featuredCopy = one("#featured-copy");
@@ -483,74 +482,19 @@
     return article;
   }
 
-  function createPopularVideo(video) {
-    if (!video || !Number.isSafeInteger(video.id) || typeof video.youtubeId !== "string" ||
-        !/^[A-Za-z0-9_-]{11}$/.test(video.youtubeId) || typeof video.title !== "string" ||
-        typeof video.description !== "string" || !Number.isSafeInteger(video.clicks) || video.clicks < 0) {
-      throw new Error("A popular video contains invalid data.");
-    }
-
-    const article = document.createElement("article");
-    article.className = "popular-item popular-video-item";
-    const copy = document.createElement("div");
-    copy.className = "popular-copy";
-    const title = document.createElement("h4");
-    title.textContent = video.title;
-    const description = document.createElement("p");
-    description.textContent = video.description || "No description provided.";
-    const details = document.createElement("div");
-    details.className = "popular-details";
-    const count = document.createElement("span");
-    count.className = "popular-count";
-    count.textContent = video.clicks.toLocaleString() + (video.clicks === 1 ? " click" : " clicks");
-    const action = document.createElement("a");
-    action.className = "button button-primary popular-action";
-    action.href = "/watch/" + encodeURIComponent(video.id);
-    action.target = "_blank";
-    action.rel = "noopener noreferrer";
-    action.innerHTML = '<svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 12 7-12 7z"></path></svg><span>View Video</span>';
-    details.append(count, action);
-    copy.append(title, description, details);
-
-    const thumbnail = document.createElement("a");
-    thumbnail.className = "popular-thumbnail popular-video-thumbnail";
-    thumbnail.href = action.href;
-    thumbnail.target = "_blank";
-    thumbnail.rel = "noopener noreferrer";
-    thumbnail.setAttribute("aria-label", "View " + video.title);
-    const image = document.createElement("img");
-    image.src = safeImageUrl(video.thumbnail) ||
-      "https://img.youtube.com/vi/" + encodeURIComponent(video.youtubeId) + "/hqdefault.jpg";
-    image.alt = "";
-    image.loading = "lazy";
-    image.decoding = "async";
-    const play = document.createElement("span");
-    play.className = "popular-play";
-    play.setAttribute("aria-hidden", "true");
-    play.textContent = "▶";
-    thumbnail.append(image, play);
-
-    article.append(copy, thumbnail);
-    return article;
-  }
-
   function renderPopular(content) {
-    if (!content || !Array.isArray(content.links) || !Array.isArray(content.videos)) {
+    if (!content || !Array.isArray(content.links)) {
       throw new Error("Popular content returned an invalid response.");
     }
     popularLinksList.replaceChildren();
-    popularVideosList.replaceChildren();
     if (!content.links.length) showMessage(popularLinksList, "No popular links are available yet.", "empty-content");
     else content.links.forEach((link, index) => popularLinksList.appendChild(createPopularLink(link, index)));
-    if (!content.videos.length) showMessage(popularVideosList, "No popular videos are available yet.", "empty-content");
-    else content.videos.forEach((video) => popularVideosList.appendChild(createPopularVideo(video)));
     window.dispatchEvent(new CustomEvent("orbit:popular-ready"));
   }
 
   function showPopularError(error) {
     console.error("Could not load Hot & Popular content.", error);
     showMessage(popularLinksList, "Popular links could not be loaded. Please try again later.", "content-error");
-    showMessage(popularVideosList, "Popular videos could not be loaded. Please try again later.", "content-error");
   }
 
   async function loadPageContent() {
@@ -695,7 +639,7 @@
       continueButton.hidden = true;
       closeButton.hidden = true;
       subscribeNudge.showModal();
-      const releaseAt = Date.now() + 45000;
+      const releaseAt = Date.now() + 10000;
       releaseTimer = window.setTimeout(() => {
         continueIsAvailable = true;
         continueButton.hidden = false;

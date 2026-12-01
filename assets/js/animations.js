@@ -170,15 +170,6 @@
     });
   });
 
-  gsap.from(".ad-card", {
-    autoAlpha: 0,
-    y: 16,
-    duration: 0.55,
-    ease: "power2.out",
-    stagger: 0.16,
-    scrollTrigger: { trigger: ".ad-section", start: "top 92%", once: true }
-  });
-
   gsap.from(".footer-main", {
     autoAlpha: 0,
     y: 18,

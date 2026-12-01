@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0A0E27">
   <meta name="description" content="Explore creator videos, hand-picked resources, and useful links in one place.">
-  <title>UWATAU — Creator links, all in one place</title>
+  <title>UWATAU</title>
   <link rel="icon" href="assets/images/UWATAU.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
           <a class="nav-link" href="#how-it-works">How it works</a>
           <a class="nav-link" href="#channel">YouTube channel</a>
           <a class="nav-link" href="#resources">Get links</a>
-          <a class="nav-link" href="mailto:uwatauju@gmail.com">Contact</a>
+          <a class="nav-link" href="/contact.html">Contact</a>
           <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
             <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="3.7"></circle>
@@ -96,17 +96,6 @@
           hidden></div>
       </section>
 
-      <section class="ad-section container" aria-label="Advertisement">
-        <div class="ad-card">
-          <span class="ad-label">ADVERTISEMENT</span>
-          <div class="ad-placeholder-mark" aria-hidden="true">✳</div>
-          <div class="ad-copy"><strong>Your next great idea could be here.</strong><span>Ad space available · Partner
-              with us</span></div>
-          <a class="ad-contact" href="mailto:uwatauju@gmail.com" aria-label="Contact us about advertising">Advertise with us <span
-              aria-hidden="true"></span></a>
-        </div>
-      </section>
-
       <section class="channel-section section-pad" id="channel" aria-labelledby="channel-heading">
         <div class="container">
           <div class="section-heading channel-heading reveal">
@@ -154,16 +143,6 @@
                 aria-hidden="true">↗</span></a>
           </div>
           <div class="video-grid" id="video-grid" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section class="ad-section container" aria-label="Advertisement">
-        <div class="ad-card ad-card-compact">
-          <span class="ad-label">ADVERTISEMENT</span>
-          <div class="ad-copy"><strong>A little space for something useful.</strong><span>Thoughtful partners
-              welcome</span></div>
-          <a class="ad-contact" href="#contact" aria-label="Contact us about advertising">Explore ad space <span
-              aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -275,17 +254,6 @@
         </div>
       </section>
 
-      <section class="ad-section container" aria-label="Advertisement">
-        <div class="ad-card ad-card-bottom">
-          <span class="ad-label">ADVERTISEMENT</span>
-          <div class="ad-placeholder-mark" aria-hidden="true">✳</div>
-          <div class="ad-copy"><strong>Good company makes good content.</strong><span>Put your brand in a thoughtful
-              space</span></div>
-          <a class="ad-contact" href="#contact" aria-label="Contact us about advertising">Let’s talk <span
-              aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-
       <section class="contact-section section-pad" id="contact" aria-labelledby="contact-heading">
         <div class="container contact-card reveal">
           <div class="contact-decoration contact-decoration-one" aria-hidden="true">✳</div>
@@ -294,7 +262,7 @@
             <h2 id="contact-heading">Have something<br>good to <span>share?</span></h2>
             <p>Questions, ideas, collaborations, or just a hello — my inbox is open.</p>
           </div>
-          <a class="button button-light" data-contact-email href="mailto:hello@example.com"><svg class="button-icon"
+          <a class="button button-light" href="/contact.html"><svg class="button-icon"
               viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
                 d="M3 5h18v14H3zM3 6l9 7 9-7"></path></svg>Say hello <span aria-hidden="true">↗</span></a>
           <span class="contact-decoration contact-decoration-two" aria-hidden="true">✦</span>
@@ -306,9 +274,9 @@
           <div class="section-heading popular-heading reveal">
             <div>
               <div class="eyebrow"><span class="eyebrow-dot"></span> Trending now</div>
-              <h2 style="color: rgb(170, 40, 3);" id="popular-heading">Hot &amp; Popular</h2>
+              <h2 id="popular-heading">Hot &amp; Popular</h2>
             </div>
-            <p>Discover the most visited resources and trending videos.</p>
+            <p>Explore the creator links visitors are opening most.</p>
           </div>
           <div class="popular-columns">
             <section class="popular-column" aria-labelledby="hot-links-heading">
@@ -317,14 +285,6 @@
               </div>
               <div class="popular-list" id="popular-links" aria-live="polite">
                 <p class="empty-content">Loading popular links…</p>
-              </div>
-            </section>
-            <section class="popular-column" aria-labelledby="popular-videos-heading">
-              <div class="popular-column-heading"><span aria-hidden="true">▶</span>
-                <h3 id="popular-videos-heading">Popular Videos</h3>
-              </div>
-              <div class="popular-list" id="popular-videos" aria-live="polite">
-                <p class="empty-content">Loading popular videos…</p>
               </div>
             </section>
           </div>

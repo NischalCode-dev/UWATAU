@@ -9,7 +9,13 @@
     .then((config) => {
       const emailLink = document.querySelector("[data-contact-email]");
       if (config.channel.contactEmail) {
-        emailLink.href = "mailto:" + config.channel.contactEmail;
+        const composeUrl = new URL("https://mail.google.com/mail/");
+        composeUrl.searchParams.set("view", "cm");
+        composeUrl.searchParams.set("fs", "1");
+        composeUrl.searchParams.set("to", config.channel.contactEmail);
+        emailLink.href = composeUrl.href;
+        emailLink.target = "_blank";
+        emailLink.rel = "noopener noreferrer";
         emailLink.textContent = config.channel.contactEmail;
       } else {
         emailLink.hidden = true;

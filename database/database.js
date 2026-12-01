@@ -71,7 +71,7 @@ const defaultSettings = {
   channel_handle: "@YourChannel",
   channel_description: "A home for practical ideas, creative inspiration, and tutorials made to help you make something great.",
   channel_url: "https://www.youtube.com/@YourChannel",
-  contact_email: "hello@example.com",
+  contact_email: "uwatauju@gmail.com",
   profile_image: "/assets/images/profile.svg",
   channel_banner: "/assets/images/channel-banner.svg"
 };
@@ -80,5 +80,7 @@ const seedSettings = db.transaction(() => {
   for (const [key, value] of Object.entries(defaultSettings)) insertSetting.run(key, value);
 });
 seedSettings();
+db.prepare("UPDATE settings SET value = ? WHERE key = ? AND value = ?")
+  .run(defaultSettings.contact_email, "contact_email", "hello@example.com");
 
 module.exports = db;

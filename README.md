@@ -71,13 +71,7 @@ In **Protected links**, add a resource title, optional description, destination 
 
 You can edit or remove a link, enable or disable it, and see its visit count. Disabled and deleted links cannot be unlocked. Public APIs only return resource metadata and slugs, never destination URLs. Link visits are counted when the unlock page loads.
 
-Each resource click on the homepage displays an optional channel reminder. The channel link is immediately available; the continue and close options appear after 45 seconds. No countdown is displayed, and continuing does not require visiting or subscribing.
-
-## Advertisement placements
-
-The site includes labeled placeholder blocks below the homepage hero, between videos and resources, near the footer, and on the unlock page. Replace the placeholder contents in `index.html` and `public/unlock.html` with an advertising provider's approved markup when ready. Review and update `privacy.html` before enabling third-party advertising or tracking scripts. Update the Content Security Policy in `server.js` only for the exact provider domains you need.
-
-Advertising is passive: there are no fake clicks, forced redirects, or ad-based unlock conditions.
+Each resource click on the homepage displays an optional channel reminder. The channel link is immediately available; the continue and close options appear after 10 seconds. No countdown is displayed, and continuing does not require visiting or subscribing.
 
 ## Project layout
 

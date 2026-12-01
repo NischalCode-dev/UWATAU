@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { before, after, test } = require("node:test");
+const Database = require("better-sqlite3");
 
 const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "orbit-link-tests-"));
 process.env.NODE_ENV = "test";
@@ -13,6 +14,11 @@ process.env.UPLOAD_DIR = path.join(temporaryDirectory, "uploads");
 process.env.TURNSTILE_SITE_KEY = "local-test-site-key";
 process.env.TURNSTILE_SECRET_KEY = "local-test-secret";
 process.env.PUBLIC_BASE_URL = "http://127.0.0.1";
+
+const legacyDatabase = new Database(process.env.DATABASE_PATH);
+legacyDatabase.exec("CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
+legacyDatabase.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run("contact_email", "hello@example.com");
+legacyDatabase.close();
 
 const db = require("../database/database");
 const bcrypt = require("bcrypt");
@@ -69,6 +75,9 @@ test("public pages and APIs serve resources without exposing destinations", asyn
   }
   const config = await (await api("/api/public/config")).json();
   assert.equal(config.channel.name, "Your Channel Name");
+  assert.equal(config.channel.contactEmail, "uwatauju@gmail.com");
+  const contact = await api("/contact.html");
+  assert.match(await contact.text(), /https:\/\/mail\.google\.com\/mail\/\?view=cm&amp;fs=1&amp;to=uwatauju@gmail\.com/);
   const resources = await (await api("/api/public/resources")).json();
   assert.deepEqual(resources, []);
   const featured = await (await api("/api/public/featured")).json();
