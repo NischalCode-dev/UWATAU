@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>Administrator sign in — UWATAU</title>
+  <link rel="icon" href="/assets/images/UWATAU.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-page">
+  <main class="login-shell">
+    <a class="admin-brand" href="/"><img src="/assets/images/UWATAU.svg" alt="" width="38" height="38"><span>UWATAU<span>.</span></span></a>
+    <section class="admin-panel login-panel">
+      <div class="admin-eyebrow">PRIVATE ADMIN AREA</div>
+      <h1>Welcome back.</h1>
+      <p>Sign in to manage your creator links and channel content.</p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required maxlength="64">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+        <p class="admin-message" id="login-message" role="alert" hidden></p>
+        <button class="admin-button admin-button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <a class="back-home" href="/">← Back to website</a>
+    </section>
+  </main>
+  <script src="/assets/js/login.js" defer></script>
+</body>
+</html>

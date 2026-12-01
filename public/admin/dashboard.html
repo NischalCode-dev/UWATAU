@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0E27">
+  <title>Dashboard — UWATAU</title>
+  <link rel="icon" href="/assets/images/UWATAU.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+
+<body class="admin-page dashboard-page">
+  <header class="dashboard-header">
+    <a class="admin-brand" href="/"><img src="/assets/images/UWATAU.svg" alt="" width="34"
+        height="34"><span>UWATAU</span></a>
+    <div class="dashboard-user"><span id="admin-username">Administrator</span><button
+        class="admin-button admin-button-quiet" id="logout-button" type="button">Log out</button></div>
+  </header>
+  <main class="dashboard-main">
+    <div class="dashboard-welcome">
+      <div>
+        <div class="admin-eyebrow">CREATOR CONTROL ROOM</div>
+        <h1>Your content, in one place.</h1>
+        <p>Manage protected links, YouTube videos, and channel information. Active links with an image appear in the
+          homepage spotlight; mark content Popular to include it in Hot &amp; Popular.</p>
+      </div><a class="admin-button admin-button-quiet" href="/" target="_blank" rel="noopener noreferrer">View website
+        ↗</a>
+    </div>
+    <p class="admin-message global-message" id="dashboard-message" role="status" hidden></p>
+
+    <section class="dashboard-section">
+      <div class="section-title">
+        <div>
+          <h2>Protected links</h2>
+          <p>Destinations require CAPTCHA verification. Active links with images lead the spotlight; Popular links rank
+            by recorded visits.</p>
+        </div><span class="item-count" id="link-count">0 links</span>
+      </div>
+      <form class="admin-panel editor-form" id="link-form">
+        <input type="hidden" name="id">
+        <h3 id="link-form-title">Create a new protected link</h3>
+        <div class="form-grid">
+          <div class="field"><label for="link-title">Resource title</label><input id="link-title" name="title" required
+              maxlength="120"></div>
+          <div class="field"><label for="link-destination">Destination URL</label><input id="link-destination"
+              name="destination" type="url" required maxlength="2000" placeholder="https://example.com/resource"></div>
+          <div class="field field-wide"><label for="link-description">Description</label><textarea id="link-description"
+              name="description" maxlength="1000" rows="3"></textarea></div>
+          <div class="field field-wide"><label for="link-thumbnail">Optional featured image (JPG, PNG or WebP, max 3
+              MB)</label><input id="link-thumbnail" name="thumbnail" type="file"
+              accept="image/jpeg,image/png,image/webp"><img class="upload-preview" id="link-preview"
+              alt="Selected featured image preview" hidden></div>
+        </div>
+        <div class="form-actions"><button class="admin-button admin-button-primary" type="submit"
+            id="save-link-button">Generate protected link</button><button class="admin-button admin-button-quiet"
+            type="button" id="cancel-link-edit" hidden>Cancel edit</button></div>
+      </form>
+      <div class="admin-list" id="links-list" aria-live="polite"></div>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-title">
+        <div>
+          <h2>YouTube videos</h2>
+          <p>Video popularity uses clicks recorded on this website, not unverified YouTube view totals.</p>
+        </div><span class="item-count" id="video-count">0 videos</span>
+      </div>
+      <form class="admin-panel editor-form" id="video-form">
+        <input type="hidden" name="id">
+        <h3 id="video-form-title">Add a channel video</h3>
+        <div class="form-grid">
+          <div class="field"><label for="video-url">YouTube URL or ID</label><input id="video-url" name="youtubeUrl"
+              required maxlength="500" placeholder="https://youtu.be/…"></div>
+          <div class="field"><label for="video-title">Video title</label><input id="video-title" name="title" required
+              maxlength="160"></div>
+          <div class="field field-wide"><label for="video-description">Description</label><textarea
+              id="video-description" name="description" maxlength="1000" rows="3"></textarea></div>
+          <div class="field field-wide"><label for="video-thumbnail">Custom thumbnail (optional, JPG, PNG or WebP, max 3
+              MB)</label><input id="video-thumbnail" name="thumbnail" type="file"
+              accept="image/jpeg,image/png,image/webp"><img class="video-preview" id="video-preview"
+              alt="Video thumbnail preview" hidden><span class="field-help" id="video-preview-help">Enter a valid
+              YouTube URL or ID to preview its thumbnail, or upload a custom image.</span></div>
+        </div>
+        <div class="form-actions"><button class="admin-button admin-button-primary" type="submit"
+            id="save-video-button">Add video</button><button class="admin-button admin-button-quiet" type="button"
+            id="cancel-video-edit" hidden>Cancel edit</button></div>
+      </form>
+      <div class="admin-list" id="videos-list" aria-live="polite"></div>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-title">
+        <div>
+          <h2>Channel &amp; website</h2>
+          <p>Update your public channel information and creator profile art.</p>
+        </div>
+      </div>
+      <form class="admin-panel editor-form" id="settings-form">
+        <div class="form-grid">
+          <div class="field"><label for="channel-name">Channel name</label><input id="channel-name" name="channel_name"
+              required maxlength="100"></div>
+          <div class="field"><label for="channel-handle">Channel handle</label><input id="channel-handle"
+              name="channel_handle" required maxlength="100"></div>
+          <div class="field field-wide"><label for="channel-description">Channel description</label><textarea
+              id="channel-description" name="channel_description" maxlength="600" rows="3"></textarea></div>
+          <div class="field"><label for="channel-url">YouTube channel URL</label><input id="channel-url"
+              name="channel_url" type="url" required maxlength="300"></div>
+          <div class="field"><label for="contact-email">Contact email</label><input id="contact-email"
+              name="contact_email" type="email" maxlength="254"></div>
+          <div class="field"><label for="profile-upload">Channel profile image</label><input id="profile-upload"
+              type="file" accept="image/jpeg,image/png,image/webp"><img class="settings-preview" id="profile-preview"
+              alt="Channel profile preview"></div>
+          <div class="field"><label for="banner-upload">Channel banner</label><input id="banner-upload" type="file"
+              accept="image/jpeg,image/png,image/webp"><img class="settings-preview banner-preview" id="banner-preview"
+              alt="Channel banner preview"></div>
+        </div>
+        <div class="form-actions"><button class="admin-button admin-button-primary" type="submit">Save channel
+            information</button></div>
+      </form>
+    </section>
+  </main>
+  <script src="/assets/js/admin.js" defer></script>
+</body>
+
+</html>

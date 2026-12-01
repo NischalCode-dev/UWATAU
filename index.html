@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0E27">
+  <meta name="description" content="Explore creator videos, hand-picked resources, and useful links in one place.">
+  <title>UWATAU — Creator links, all in one place</title>
+  <link rel="icon" href="assets/images/UWATAU.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header" id="home">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="UWATAU home">
+          <img src="assets/images/UWATAU.svg" alt="UWATAU" width="100" height="100">
+          <span>UWATAU<span class="brand-period">.</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"
+          aria-label="Open navigation menu">
+          <span></span><span></span>
+        </button>
+        <div class="nav-links" id="primary-navigation">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#how-it-works">How it works</a>
+          <a class="nav-link" href="#channel">YouTube channel</a>
+          <a class="nav-link" href="#resources">Get links</a>
+          <a class="nav-link" href="mailto:uwatauju@gmail.com">Contact</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.7"></circle>
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+              </path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.1 15.3A8.6 8.6 0 0 1 8.7 3.9 8.8 8.8 0 1 0 20.1 15.3Z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="nav-search" id="nav-search">
+          <button class="search-toggle" id="site-search-toggle" type="button" aria-label="Search videos and links"
+            aria-expanded="false" aria-controls="site-search-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
+          </button>
+          <div class="site-search-panel" id="site-search-panel" hidden>
+            <label class="site-search-label" for="site-search-input">Search videos and links</label>
+            <input id="site-search-input" type="search" placeholder="Type a title or topic…" autocomplete="off"
+              aria-controls="site-search-results" aria-autocomplete="list" aria-expanded="false">
+            <div class="site-search-results" id="site-search-results" role="region" aria-label="Search results"
+              aria-live="polite">
+              <p class="site-search-message">Start typing a title or topic to find videos and links.</p>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="featured-slider" data-featured-slider aria-label="Featured creator resources"
+        aria-roledescription="carousel">
+        <div class="featured-backdrops" id="featured-backdrops" aria-hidden="true"></div>
+        <div class="featured-shade" aria-hidden="true"></div>
+        <div class="featured-inner">
+          <div class="featured-copy" id="featured-copy" aria-live="off" hidden>
+            <h1 class="featured-title" id="featured-title"></h1>
+            <p class="featured-description" id="featured-description"></p>
+            <a class="button button-primary featured-link" id="featured-link" href="#">
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M10 13.5 13.5 10M8.2 15.8l-1.1 1.1a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0m1.7 1.1 1.1-1.1a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0"></path>
+              </svg>
+              <span>Get Link</span><span aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="featured-thumbnails" id="featured-thumbnails" role="group"
+            aria-label="Current featured resource preview" hidden></div>
+        </div>
+        <p class="featured-empty" id="featured-empty" role="status">Loading featured resources…</p>
+        <button class="featured-arrow featured-previous" id="featured-previous" type="button"
+          aria-label="Previous featured resource" hidden>←</button>
+        <button class="featured-arrow featured-next" id="featured-next" type="button"
+          aria-label="Next featured resource" hidden>→</button>
+        <div class="featured-indicators" id="featured-indicators" role="group" aria-label="Featured resource slides"
+          hidden></div>
+      </section>
+
+      <section class="ad-section container" aria-label="Advertisement">
+        <div class="ad-card">
+          <span class="ad-label">ADVERTISEMENT</span>
+          <div class="ad-placeholder-mark" aria-hidden="true">✳</div>
+          <div class="ad-copy"><strong>Your next great idea could be here.</strong><span>Ad space available · Partner
+              with us</span></div>
+          <a class="ad-contact" href="mailto:uwatauju@gmail.com" aria-label="Contact us about advertising">Advertise with us <span
+              aria-hidden="true"></span></a>
+        </div>
+      </section>
+
+      <section class="channel-section section-pad" id="channel" aria-labelledby="channel-heading">
+        <div class="container">
+          <div class="section-heading channel-heading reveal">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> The channel</div>
+              <h2 id="channel-heading">A little inspiration,<br><span>straight to your feed.</span></h2>
+            </div>
+            <p>Fresh ideas, useful walkthroughs, and new things worth sharing. Take a look around.</p>
+          </div>
+          <article class="channel-card reveal">
+            <div class="channel-banner">
+              <img data-channel-banner src="assets/images/channel-banner.svg" alt="" width="1200" height="320">
+              <span class="banner-tag"><span></span> THE CREATOR CHANNEL</span>
+            </div>
+            <div class="channel-info">
+              <div class="channel-profile"><img data-channel-profile src="assets/images/profile.svg"
+                  alt="Creator profile image" width="104" height="104"></div>
+              <div class="channel-copy">
+                <div class="channel-title-line">
+                  <h3 data-channel-name>Your Channel Name</h3><span class="verified-mark"
+                    title="Creator channel">✓</span>
+                </div>
+                <p class="channel-handle" data-channel-handle>@YourChannel · Creator</p>
+                <p class="channel-description" data-channel-description>A home for practical ideas, creative
+                  inspiration, and tutorials made to help you make something great.</p>
+              </div>
+              <div class="channel-actions">
+                <a class="button button-youtube" data-channel-url
+                  href="https://youtube.com/@tec_h_bhojraj_official?si=dhInRsjfuwFpfg9H" target="_blank"
+                  rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"
+                    focusable="false"><path d="m9 6 10 6-10 6z"></path></svg>Visit channel <span
+                    aria-hidden="true"></span></a>
+                <a class="button button-outline" data-subscribe-url
+                  href="https://www.youtube.com/@YourChannel?sub_confirmation=1" target="_blank"
+                  rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"
+                    focusable="false"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20m7-9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-4v6m-3-3h6"></path></svg>Subscribe on YouTube</a>
+              </div>
+            </div>
+            <p class="subscribe-note"><span aria-hidden="true">♡</span> Enjoying the videos? Subscribe if you like —
+              it’s always your choice and never required to access a resource.</p>
+          </article>
+          <div class="video-heading reveal">
+            <h3>Latest from the channel</h3><span class="video-heading-line"></span><a data-channel-url
+              href="https://www.youtube.com/@YourChannel" target="_blank" rel="noopener noreferrer">View channel <span
+                aria-hidden="true">↗</span></a>
+          </div>
+          <div class="video-grid" id="video-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="ad-section container" aria-label="Advertisement">
+        <div class="ad-card ad-card-compact">
+          <span class="ad-label">ADVERTISEMENT</span>
+          <div class="ad-copy"><strong>A little space for something useful.</strong><span>Thoughtful partners
+              welcome</span></div>
+          <a class="ad-contact" href="#contact" aria-label="Contact us about advertising">Explore ad space <span
+              aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="resource-section section-pad" id="resources" aria-labelledby="resources-heading">
+        <div class="container resource-layout">
+          <div class="resource-intro reveal">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> The good stuff</div>
+            <h2 id="resources-heading">Your next useful thing is <span>right here.</span></h2>
+            <p>One place for the tools, downloads, and recommendations I’ve shared. Complete a quick CAPTCHA to reveal
+              each destination. A YouTube subscription is never required.</p>
+            <div class="resource-assurance"><span class="assurance-icon"
+                aria-hidden="true"></span><span><strong>Unlock, then copy or open.</strong><br>The destination is only
+                shared after verification.</span></div>
+          </div>
+          <div class="resource-list" id="resource-list" aria-label="Creator resources. Scroll horizontally to explore."
+            tabindex="0" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="how-section section-pad" id="how-it-works" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-heading centered reveal">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Easy as one, two, three</div>
+            <h2 id="how-heading">Good things shouldn’t be <span>complicated.</span></h2>
+            <p>Find what you need and get on with it. That’s the whole process.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card reveal">
+              <div class="step-top"><span class="step-number">01</span><span class="step-icon step-icon-purple"
+                  aria-hidden="true">⌕</span></div>
+              <h3>Explore</h3>
+              <p>Browse the resources and videos, all in one friendly spot.</p><span class="step-arrow"
+                aria-hidden="true"></span>
+            </article>
+            <article class="step-card reveal">
+              <div class="step-top"><span class="step-number">02</span><span class="step-icon step-icon-blue"
+                  aria-hidden="true">◎</span></div>
+              <h3>Choose</h3>
+              <p>Pick the tool, download, or link that’s right for you.</p><span class="step-arrow"
+                aria-hidden="true"></span>
+            </article>
+            <article class="step-card reveal">
+              <div class="step-top"><span class="step-number">03</span><span class="step-icon step-icon-pink"
+                  aria-hidden="true">↗</span></div>
+              <h3>Get your link</h3>
+              <p>Complete a quick CAPTCHA check to reveal the destination.</p><span class="step-arrow"
+                aria-hidden="true"></span>
+            </article>
+            <article class="step-card reveal">
+              <div class="step-top"><span class="step-number">04</span><span class="step-icon step-icon-green"
+                  aria-hidden="true">✓</span></div>
+              <h3>Go for it</h3>
+              <p>Copy the link or open it directly. You’re all set.</p><span class="step-arrow"
+                aria-hidden="true">✦</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section section-pad" id="about" aria-labelledby="about-heading">
+        <div class="container about-layout">
+          <div class="about-art reveal" aria-hidden="true">
+            <div class="about-art-ring"></div>
+            <div class="about-art-card"><span class="about-art-star">✳</span><span class="about-art-word">MAKE<br>ROOM
+                FOR<br><i>GOOD IDEAS.</i></span><span class="about-art-sign">— your creator</span></div><span
+              class="about-spark about-spark-one">✦</span><span class="about-spark about-spark-two">✳</span>
+          </div>
+          <div class="about-copy reveal">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> A little about this place</div>
+            <h2 id="about-heading">Made to share.<br><span>Built for you.</span></h2>
+            <p>This is a home for the resources and ideas I share with my community. No clutter, no catch — just useful
+              links, new videos, and an easy way to stay in the loop.</p>
+            <p>Every resource is optional. Your support is always appreciated, but you never need to subscribe, sign up,
+              or hand over personal information to access a link.</p><a class="text-link" href="about.html">More about
+              this website <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section section-pad" id="faq" aria-labelledby="faq-heading">
+        <div class="container faq-layout">
+          <div class="faq-intro reveal">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> The small print (made simple)</div>
+            <h2 id="faq-heading">A few things you <span>might wonder.</span></h2>
+            <p>Still have a question? <a href="#contact">Just get in touch.</a></p>
+          </div>
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary>Do I need to subscribe to get a link?<span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <p>No. The resource links are available whether or not you subscribe, and we don’t check your YouTube
+                subscription status.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do you ask for my YouTube password?<span class="faq-chevron" aria-hidden="true"></span></summary>
+              <p>Never. We don’t request YouTube credentials, passwords, or personal information to access any link.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do I use a resource link?<span class="faq-chevron" aria-hidden="true"></span></summary>
+              <p>Choose “Get your link,” complete the quick CAPTCHA check, then copy the destination or open it in a new
+                tab.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I suggest a resource or report a problem?<span class="faq-chevron" aria-hidden="true"></span>
+              </summary>
+              <p>Absolutely. Send a note using the contact link and let us know what you found.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="ad-section container" aria-label="Advertisement">
+        <div class="ad-card ad-card-bottom">
+          <span class="ad-label">ADVERTISEMENT</span>
+          <div class="ad-placeholder-mark" aria-hidden="true">✳</div>
+          <div class="ad-copy"><strong>Good company makes good content.</strong><span>Put your brand in a thoughtful
+              space</span></div>
+          <a class="ad-contact" href="#contact" aria-label="Contact us about advertising">Let’s talk <span
+              aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="contact-section section-pad" id="contact" aria-labelledby="contact-heading">
+        <div class="container contact-card reveal">
+          <div class="contact-decoration contact-decoration-one" aria-hidden="true">✳</div>
+          <div class="contact-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Your turn</div>
+            <h2 id="contact-heading">Have something<br>good to <span>share?</span></h2>
+            <p>Questions, ideas, collaborations, or just a hello — my inbox is open.</p>
+          </div>
+          <a class="button button-light" data-contact-email href="mailto:hello@example.com"><svg class="button-icon"
+              viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path
+                d="M3 5h18v14H3zM3 6l9 7 9-7"></path></svg>Say hello <span aria-hidden="true">↗</span></a>
+          <span class="contact-decoration contact-decoration-two" aria-hidden="true">✦</span>
+        </div>
+      </section>
+
+      <section class="popular-section section-pad" id="popular" aria-labelledby="popular-heading">
+        <div class="container">
+          <div class="section-heading popular-heading reveal">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> Trending now</div>
+              <h2 style="color: rgb(170, 40, 3);" id="popular-heading">Hot &amp; Popular</h2>
+            </div>
+            <p>Discover the most visited resources and trending videos.</p>
+          </div>
+          <div class="popular-columns">
+            <section class="popular-column" aria-labelledby="hot-links-heading">
+              <div class="popular-column-heading"><span aria-hidden="true">✦</span>
+                <h3 id="hot-links-heading">Hot Links</h3>
+              </div>
+              <div class="popular-list" id="popular-links" aria-live="polite">
+                <p class="empty-content">Loading popular links…</p>
+              </div>
+            </section>
+            <section class="popular-column" aria-labelledby="popular-videos-heading">
+              <div class="popular-column-heading"><span aria-hidden="true">▶</span>
+                <h3 id="popular-videos-heading">Popular Videos</h3>
+              </div>
+              <div class="popular-list" id="popular-videos" aria-live="polite">
+                <p class="empty-content">Loading popular videos…</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand"><a class="brand" href="#home"><img src="assets/images/UWATAU.svg" alt="UWATAU" width="100"
+              height="100"><span>UWATAU<span class="brand-period">.</span></span></a>
+          <p>Good things, one link away.<br>Made with intention, shared with you.</p>
+          <div class="social-links">
+            <a data-channel-url href="https://www.youtube.com/@tec_h_bhojraj_official" target="_blank" rel="noopener noreferrer"
+              aria-label="YouTube channel"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9Z">
+                </path>
+                <path class="social-youtube-play" d="m9.8 15.3 5.8-3.3-5.8-3.3z"></path>
+              </svg></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle class="social-icon-dot" cx="17.5" cy="6.7" r="1"></circle>
+              </svg></a>
+            <a href="https://www.tiktok.com/@uwatau7?_r=1&_t=ZS-9Bq7pi2Q580" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3v11.2a4.2 4.2 0 1 1-3.1-4.1"></path>
+                <path d="M14 3c.4 2.7 2.1 4.4 4.8 5"></path>
+              </svg></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M14.2 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H8v3.1h2.8v8">
+                </path>
+              </svg></a>
+          </div>
+        </div>
+        <div class="footer-column"><span class="footer-heading">EXPLORE</span><a href="#channel">YouTube channel</a><a
+            href="#resources">Get your links</a><a href="#how-it-works">How it works</a><a href="#faq">FAQs</a></div>
+        <div class="footer-column"><span class="footer-heading">THE DETAILS</span><a href="about.html">About this
+            website</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a><a
+            href="#disclaimer">Disclaimer</a></div>
+        <div class="footer-note"><span class="footer-heading">A NOTE FROM THE CREATOR</span>
+          <p>Your support means the world. But subscriptions are always your choice — every resource link is here for
+            everyone.</p><a class="text-link" href="#resources">Find a resource <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="container footer-bottom" id="disclaimer"><span>© <span data-year></span> <span>UWATAU
+  </span>. Made to share by Nischal,Samir and Bipin</span><span>Links to third-party sites are provided for convenience.
+          Please use your own judgment.</span></div>
+    </footer>
+  </div>
+  <dialog class="subscribe-nudge" id="subscribe-nudge" aria-labelledby="subscribe-nudge-title">
+    <button class="subscribe-nudge-close" id="close-subscribe-nudge" type="button" aria-label="Continue to your link"
+      hidden>×</button>
+    <span class="eyebrow"><span class="eyebrow-dot"></span> A quick note from the creator</span>
+    <h2 id="subscribe-nudge-title">Enjoying the channel?</h2>
+    <p>Subscribe to get exclusive links and updates!</p>
+    <div class="subscribe-nudge-actions">
+      <a class="button button-youtube" data-channel-url href="https://www.youtube.com/@YourChannel" target="_blank"
+        rel="noopener noreferrer"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"
+          focusable="false"><path d="m9 6 10 6-10 6z"></path></svg>Subscribe to get link <span
+          aria-hidden="true"></span></a>
+      <button class="button button-primary" id="continue-to-resource" type="button" hidden>Continue to your link <span
+          aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+  <script src="assets/js/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+</body>
+
+</html>
